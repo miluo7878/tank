@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 28% 18%, #eef3ea 0%, #d7e0d2 45%, #b7c4b4 100%);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  position: relative;
+  width: min(96vw, calc(94vh * 1.5));
+  line-height: 0;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 16px;
+  cursor: none;
+  box-shadow:
+    0 26px 60px rgba(38, 52, 38, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  touch-action: none;
+}
+
+/* ---------------- 联机大厅 ---------------- */
+.lobby {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(26, 36, 30, 0.62);
+  line-height: 1.5;
+  z-index: 10;
+}
+
+.lobby[hidden] {
+  display: none;
+}
+
+.lobby-card {
+  width: min(78%, 420px);
+  padding: 26px 28px 22px;
+  text-align: center;
+  color: #f2f7ee;
+  background: rgba(34, 46, 38, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(10, 18, 12, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.lobby-card h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffe066;
+}
+
+.lobby-hint {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: rgba(236, 242, 232, 0.78);
+}
+
+.lobby-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 14px;
+  text-align: center;
+  color: #ffe066;
+  background: rgba(12, 20, 14, 0.55);
+  border: 2px solid rgba(255, 224, 102, 0.45);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.lobby-input:focus {
+  border-color: #ffe066;
+}
+
+.lobby-input::placeholder {
+  color: rgba(255, 224, 102, 0.25);
+  letter-spacing: 14px;
+}
+
+.lobby-actions {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 12px;
+}
+
+.lobby-actions button {
+  flex: 1;
+  padding: 11px 0;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.12s;
+}
+
+.lobby-actions button:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  color: #3a2d08;
+  background: #ffd654;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-ghost {
+  color: #eaf2e6;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.lobby-status {
+  min-height: 18px;
+  margin: 0;
+  font-size: 12px;
+  color: rgba(236, 242, 232, 0.66);
+}

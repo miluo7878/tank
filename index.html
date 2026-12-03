@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="像素风坦克大战：WASD 驾驶，鼠标瞄准，炮弹会反弹。支持简单 / 普通 / 困难三档难度。" />
+  <title>坦克大战 · 反弹版</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234b564a'/%3E%3Crect x='6' y='9' width='6' height='16' fill='%23333'/%3E%3Crect x='20' y='9' width='6' height='16' fill='%23333'/%3E%3Crect x='12' y='7' width='8' height='20' fill='%23e3b62f'/%3E%3Ccircle cx='16' cy='14' r='6' fill='%23f3c842'/%3E%3Crect x='16' y='6' width='11' height='4' fill='%237c6a3a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <canvas id="game" width="960" height="640"></canvas>
+
+    <div id="lobby" class="lobby" hidden>
+      <div class="lobby-card">
+        <h2>联机单挑</h2>
+        <p class="lobby-hint">两人输入同一个 4 位数字，就能进入同一房间开打</p>
+        <input id="room-code" class="lobby-input" type="text" inputmode="numeric" maxlength="4"
+               autocomplete="off" spellcheck="false" placeholder="0000" />
+        <div class="lobby-actions">
+          <button id="room-enter" class="btn-primary" type="button">进入房间</button>
+          <button id="room-back" class="btn-ghost" type="button">返回</button>
+        </div>
+        <p id="lobby-status" class="lobby-status">输入 4 位数字后点击「进入房间」</p>
+      </div>
+    </div>
+  </main>
+  <script src="vendor/peerjs.min.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
